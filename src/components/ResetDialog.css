@@ -1,0 +1,266 @@
+.reset-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.reset-dialog {
+  background-color: #f0ead6;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.reset-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ccc;
+}
+
+.reset-dialog-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.reset-error {
+  padding: 12px 16px;
+  background-color: #fee;
+  border-left: 4px solid #c00;
+  color: #c00;
+  margin: 0;
+}
+
+.reset-dialog-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reset-commit-info {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.reset-info-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.reset-label {
+  font-weight: 600;
+  color: #666;
+}
+
+.reset-type-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 12px;
+  background-color: #fff;
+}
+
+.reset-type-section h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.reset-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reset-option:hover {
+  background-color: #f5f5f5;
+}
+
+.reset-option input[type="radio"] {
+  margin-top: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.reset-option-content {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.reset-option-content.soft {
+  background-color: #90ee90;
+  border: 1px solid #66cc66;
+}
+
+.reset-option-content.mixed {
+  background-color: #ffff99;
+  border: 1px solid #e6e666;
+}
+
+.reset-option-content.hard {
+  background-color: #ffb3b3;
+  border: 1px solid #ff8080;
+}
+
+.reset-option-content strong {
+  display: block;
+  font-size: 13px;
+  color: #000;
+}
+
+.reset-warning {
+  font-size: 12px;
+  color: #333;
+  margin-top: 4px;
+}
+
+.reset-dialog-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  border-top: 1px solid #ccc;
+}
+
+.reset-submit-btn {
+  padding: 8px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: #e0e0e0;
+  border: 1px solid #999;
+  color: #333;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.reset-submit-btn:hover:not(:disabled) {
+  background-color: #d0d0d0;
+  border-color: #777;
+}
+
+.reset-submit-btn:disabled,
+.cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .reset-dialog {
+    background-color: #3a3a2a;
+  }
+
+  .reset-dialog-header {
+    border-bottom: 1px solid #555;
+  }
+
+  .reset-dialog-header h3 {
+    color: #f6f6f6;
+  }
+
+  .reset-error {
+    background-color: #4a1a1a;
+    border-left: 4px solid #ff4444;
+    color: #ff6666;
+  }
+
+  .reset-commit-info,
+  .reset-type-section {
+    background-color: #2f2f2f;
+    border: 1px solid #555;
+  }
+
+  .reset-type-section h4 {
+    color: #f6f6f6;
+  }
+
+  .reset-label {
+    color: #aaa;
+  }
+
+  .reset-info-row {
+    color: #f6f6f6;
+  }
+
+  .reset-option:hover {
+    background-color: #3a3a3a;
+  }
+
+  .reset-option-content.soft {
+    background-color: #2a4a2a;
+    border: 1px solid #4a6a4a;
+  }
+
+  .reset-option-content.mixed {
+    background-color: #4a4a2a;
+    border: 1px solid #6a6a4a;
+  }
+
+  .reset-option-content.hard {
+    background-color: #4a2a2a;
+    border: 1px solid #6a4a4a;
+  }
+
+  .reset-option-content strong {
+    color: #f6f6f6;
+  }
+
+  .reset-warning {
+    color: #ccc;
+  }
+
+  .reset-dialog-footer {
+    border-top: 1px solid #555;
+  }
+
+  .reset-submit-btn {
+    background-color: #3a3a3a;
+    border: 1px solid #666;
+    color: #f6f6f6;
+  }
+
+  .reset-submit-btn:hover:not(:disabled) {
+    background-color: #4a4a4a;
+    border-color: #888;
+  }
+
+  .cancel-btn {
+    background-color: #2f2f2f;
+    border: 1px solid #555;
+    color: #f6f6f6;
+  }
+
+  .cancel-btn:hover:not(:disabled) {
+    background-color: #3a3a3a;
+    border-color: #666;
+  }
+}

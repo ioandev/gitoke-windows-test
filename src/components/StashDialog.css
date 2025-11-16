@@ -1,0 +1,159 @@
+.stash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.stash-dialog {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 8px 8px 0 0;
+}
+
+.stash-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.stash-error {
+  padding: 12px 20px;
+  background-color: #fee;
+  border-left: 4px solid #c00;
+  color: #c00;
+  margin: 0;
+}
+
+.stash-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stash-info {
+  padding: 10px 12px;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.stash-input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  transition: border-color 0.2s;
+}
+
+.stash-input:focus {
+  outline: none;
+  border-color: #396cd8;
+}
+
+.stash-input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.stash-tips {
+  background-color: #e8f4f8;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #666;
+}
+
+.stash-tips strong {
+  color: #333;
+}
+
+.stash-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 16px 20px;
+  border-top: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 0 0 8px 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .stash-dialog {
+    background-color: #2f2f2f;
+  }
+
+  .stash-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+  }
+
+  .stash-header h3 {
+    color: #f6f6f6;
+  }
+
+  .stash-error {
+    background-color: #4a1a1a;
+    border-left: 4px solid #ff4444;
+    color: #ff6666;
+  }
+
+  .stash-info {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+  }
+
+  .form-group label {
+    color: #f6f6f6;
+  }
+
+  .stash-input {
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .stash-input:focus {
+    border-color: #4a9eff;
+  }
+
+  .stash-input:disabled {
+    background-color: #2a2a2a;
+  }
+
+  .stash-tips {
+    background-color: #1a3a4a;
+    color: #aaa;
+  }
+
+  .stash-tips strong {
+    color: #f6f6f6;
+  }
+
+  .stash-footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #444;
+  }
+}

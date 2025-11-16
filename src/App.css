@@ -1,0 +1,2127 @@
+:root {
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+
+  color: #0f0f0f;
+  background-color: #f6f6f6;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Spinner for lazy-loaded dialogs */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #4a90e2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.dialog-initializing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 20px;
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #666;
+}
+
+.menu-bar {
+  background-color: #e0e0e0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  user-select: none;
+  height: 32px;
+  position: relative;
+  z-index: 2000;
+}
+
+.menu-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 1;
+}
+
+.app-icon {
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  pointer-events: none;
+}
+
+.menu-bar-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.app-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #333;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-title {
+    color: #f6f6f6;
+  }
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-item > span {
+  display: block;
+  padding: 8px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.menu-item:hover > span {
+  background-color: #d0d0d0;
+}
+
+.menu-item:hover .dropdown {
+  display: block;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  min-width: 250px;
+  z-index: 1000;
+}
+
+.dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dropdown button:hover {
+  background-color: #e8e8e8;
+}
+
+.divider {
+  height: 1px;
+  background-color: #ccc;
+  margin: 4px 0;
+}
+
+.submenu-label {
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #666;
+  font-weight: 600;
+}
+
+.controls {
+  padding: 12px 16px;
+  display: flex;
+  gap: 0;
+  align-items: center;
+}
+
+.controls > button {
+  border-radius: 0;
+  margin-left: -1px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  flex: none;
+}
+
+.controls > button:first-child {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  margin-left: 0;
+}
+
+.controls > button:last-of-type {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.github-account-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  margin-right: 8px;
+}
+
+.github-account-selector label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+.github-account-selector select {
+  padding: 6px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.github-account-selector select:hover {
+  border-color: #999;
+}
+
+.github-account-selector select:focus {
+  outline: none;
+  border-color: #396cd8;
+  box-shadow: 0 0 0 2px rgba(57, 108, 216, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .github-account-selector label {
+    color: #ddd;
+  }
+
+  .github-account-selector select {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+    border-color: #444;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  .github-account-selector select option {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+    padding: 6px 10px;
+  }
+
+  .github-account-selector select:hover {
+    border-color: #555;
+  }
+
+  .github-account-selector select:focus {
+    border-color: #4a9eff;
+    box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.1);
+  }
+}
+
+.changes-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid #4a9eff;
+  background-color: #4a9eff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.changes-btn:hover {
+  background-color: #3a8eef;
+  border-color: #3a8eef;
+}
+
+.commit-btn {
+  border: 1px solid #396cd8;
+  background-color: #396cd8;
+  color: white;
+}
+
+.commit-btn:hover:not(:disabled) {
+  background-color: #2e5abf;
+  border-color: #2e5abf;
+}
+
+.commit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.create-branch-btn {
+  border: 1px solid #51cf66;
+  background-color: #51cf66;
+  color: white;
+}
+
+.create-branch-btn:hover {
+  background-color: #40b84d;
+  border-color: #40b84d;
+}
+
+.stash-btn {
+  border: 1px solid #fbbf24;
+  background-color: #fbbf24;
+  color: #78350f;
+}
+
+.stash-btn:hover:not(:disabled) {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+}
+
+.stash-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.view-stashes-btn {
+  border: 1px solid #d97706;
+  background-color: #d97706;
+  color: white;
+}
+
+.view-stashes-btn:hover {
+  background-color: #b45309;
+  border-color: #b45309;
+}
+
+.push-btn {
+  border: 1px solid #4fc3f7;
+  background-color: #4fc3f7;
+  color: white;
+}
+
+.push-btn:hover {
+  background-color: #29b6f6;
+  border-color: #29b6f6;
+}
+
+.fetch-btn {
+  border: 1px solid #66bb6a;
+  background-color: #66bb6a;
+  color: white;
+}
+
+.fetch-btn:hover {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+.fetch-all-btn {
+  border: 1px solid #66bb6a;
+  background-color: #66bb6a;
+  color: white;
+  padding: 8px 12px;
+}
+
+.fetch-all-btn:hover {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+.pull-btn {
+  border: 1px solid #ab47bc;
+  background-color: #ab47bc;
+  color: white;
+}
+
+.pull-btn:hover {
+  background-color: #9c27b0;
+  border-color: #9c27b0;
+}
+
+.folder-btn {
+  border: 1px solid #666;
+  background-color: white;
+  padding: 8px 12px;
+}
+
+.folder-btn:hover {
+  background-color: #f0f0f0;
+  border-color: #555;
+}
+
+.terminal-btn {
+  border: 1px solid #555;
+  background-color: #333;
+  color: white;
+  padding: 8px 12px;
+}
+
+.terminal-btn:hover {
+  background-color: #444;
+  border-color: #666;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.select-repo-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #396cd8;
+  background-color: #396cd8;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.select-repo-btn:hover {
+  background-color: #2e5abf;
+}
+
+.hash-length-control {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.hash-length-control label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hash-length-control input {
+  width: 70px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.refresh-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid #666;
+  background-color: white;
+  cursor: pointer;
+}
+
+.refresh-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.current-repo {
+  margin-bottom: 12px;
+  padding: 8px;
+  background-color: #e8f4f8;
+  border-left: 4px solid #396cd8;
+  border-radius: 4px;
+}
+
+.merge-warning {
+  margin-bottom: 12px;
+  padding: 12px;
+  background-color: #fff3cd;
+  border-left: 4px solid #ff9800;
+  border-radius: 4px;
+}
+
+.merge-warning-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.merge-warning-icon {
+  font-size: 20px;
+}
+
+.merge-warning-text {
+  flex: 1;
+  font-weight: 500;
+  color: #856404;
+}
+
+.complete-merge-btn {
+  padding: 6px 16px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.complete-merge-btn:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+.complete-merge-btn:active:not(:disabled) {
+  background-color: #1e7e34;
+}
+
+.complete-merge-btn:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.abort-merge-btn {
+  padding: 6px 16px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.abort-merge-btn:hover {
+  background-color: #c82333;
+}
+
+.abort-merge-btn:active {
+  background-color: #bd2130;
+}
+
+.error {
+  padding: 12px;
+  background-color: #fee;
+  border-left: 4px solid #c00;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  color: #c00;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #666;
+}
+
+.table-container {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.commits-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.commits-table thead {
+  background-color: #f0f0f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.commits-table th {
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd;
+}
+
+.commits-table th.graph-column {
+  width: auto;
+  min-width: 100px;
+  padding: 12px 4px;
+}
+
+.commits-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.commits-table td.graph-column {
+  padding: 0;
+  width: auto;
+  min-width: 100px;
+  vertical-align: middle;
+}
+
+.commits-table tr.even {
+  background-color: #fafafa;
+}
+
+.commits-table tr.odd {
+  background-color: #ffffff;
+}
+
+.commits-table tr:hover {
+  background-color: #e8f4f8 !important;
+  cursor: pointer;
+}
+
+.commits-table tr.head-commit {
+  background-color: #fff3cd !important;
+  border-left: 4px solid #ffc107;
+}
+
+.commits-table tr.head-commit:hover {
+  background-color: #ffe69c !important;
+}
+
+.commits-table tr.selected-commit {
+  background-color: #dbeafe !important;
+  border-left: 4px solid #3b82f6;
+}
+
+.commits-table tr.selected-commit:hover {
+  background-color: #bfdbfe !important;
+}
+
+.commits-table .hash {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #0066cc;
+}
+
+.commits-table .message {
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commits-table .author {
+  font-weight: 500;
+}
+
+.commits-table .email {
+  color: #666;
+  font-size: 13px;
+}
+
+.commits-table .date {
+  white-space: nowrap;
+  color: #666;
+  font-size: 13px;
+}
+
+/* Stash rows */
+.commits-table .stash-row {
+  background-color: #fff9e6 !important;
+  cursor: pointer;
+}
+
+.commits-table .stash-row:hover {
+  background-color: #fef3c7 !important;
+}
+
+.commits-table .stash-row.selected-stash {
+  background-color: #fde68a !important;
+  border-left: 4px solid #f59e0b;
+}
+
+.commits-table .stash-row.selected-stash:hover {
+  background-color: #fcd34d !important;
+}
+
+.commits-table .stash-icon {
+  font-size: 18px;
+  text-align: center;
+}
+
+.commits-table .stash-id {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.commits-table .stash-tag {
+  background-color: #fbbf24;
+  color: #78350f;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.commits-table .stash-message {
+  font-style: italic;
+  color: #92400e;
+}
+
+.graph-cell {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.graph-lines {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.graph-lines .node {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #4a9eff;
+  border: 2px solid #4a9eff;
+  z-index: 2;
+  position: relative;
+}
+
+.graph-lines .node.branch-node {
+  background-color: #51cf66;
+  border-color: #51cf66;
+  width: 12px;
+  height: 12px;
+}
+
+.graph-lines .node.merge-node {
+  background-color: #ff922b;
+  border-color: #ff922b;
+  width: 12px;
+  height: 12px;
+}
+
+.graph-lines .line-up {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 50%;
+  background-color: #4a9eff;
+  z-index: 1;
+}
+
+.graph-lines .line-down {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 50%;
+  background-color: #4a9eff;
+  z-index: 1;
+}
+
+.graph-lines .merge-line {
+  position: absolute;
+  left: 25%;
+  top: 25%;
+  width: 50%;
+  height: 2px;
+  background-color: #ff922b;
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.graph-lines .branch-line {
+  position: absolute;
+  right: 25%;
+  bottom: 25%;
+  width: 50%;
+  height: 2px;
+  background-color: #51cf66;
+  transform: rotate(-45deg);
+  z-index: 1;
+}
+
+.commits-table .branches {
+  min-width: 120px;
+}
+
+.branch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.branch-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+}
+
+.no-branch {
+  color: #999;
+  font-style: italic;
+}
+
+.branch-indicator {
+  color: #51cf66;
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+.no-commits {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.welcome {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.welcome h2 {
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.welcome p {
+  color: #666;
+  font-size: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f6f6f6;
+    background-color: #2f2f2f;
+  }
+
+  .menu-bar {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+  }
+
+  .menu-item > span {
+    color: #f6f6f6;
+  }
+
+  .menu-item:hover > span {
+    background-color: #333;
+  }
+
+  .dropdown {
+    background-color: #2f2f2f;
+    border: 1px solid #444;
+  }
+
+  .dropdown button {
+    color: #f6f6f6;
+  }
+
+  .dropdown button:hover {
+    background-color: #3a3a3a;
+  }
+
+  .divider {
+    background-color: #444;
+  }
+
+  .submenu-label {
+    color: #aaa;
+  }
+
+  .current-repo {
+    background-color: #1a3a4a;
+    border-left: 4px solid #4a9eff;
+  }
+
+  .merge-warning {
+    background-color: #3a3020;
+    border-left: 4px solid #ff9800;
+  }
+
+  .merge-warning-text {
+    color: #ffc870;
+  }
+
+  .error {
+    background-color: #4a1a1a;
+    border-left: 4px solid #ff4444;
+    color: #ff6666;
+  }
+
+  .table-container {
+    border: 1px solid #444;
+  }
+
+  .commits-table thead {
+    background-color: #1e1e1e;
+  }
+
+  .commits-table th {
+    border-bottom: 2px solid #444;
+  }
+
+  .commits-table td {
+    border-bottom: 1px solid #3a3a3a;
+  }
+
+  .commits-table tr.even {
+    background-color: #2a2a2a;
+  }
+
+  .commits-table tr.odd {
+    background-color: #2f2f2f;
+  }
+
+  .commits-table tr:hover {
+    background-color: #1a3a4a !important;
+  }
+
+  .commits-table tr.head-commit {
+    background-color: #3a3420 !important;
+    border-left: 4px solid #ffc107;
+  }
+
+  .commits-table tr.head-commit:hover {
+    background-color: #4a4430 !important;
+  }
+
+  .commits-table tr.selected-commit {
+    background-color: #1e3a5f !important;
+    border-left: 4px solid #3b82f6;
+  }
+
+  .commits-table tr.selected-commit:hover {
+    background-color: #2a4a6f !important;
+  }
+
+  .commits-table .hash {
+    color: #4a9eff;
+  }
+
+  .commits-table .email,
+  .commits-table .date {
+    color: #aaa;
+  }
+
+  /* Stash rows in dark mode */
+  .commits-table .stash-row {
+    background-color: #3a3420 !important;
+  }
+
+  .commits-table .stash-row:hover {
+    background-color: #4a4430 !important;
+  }
+
+  .commits-table .stash-row.selected-stash {
+    background-color: #78350f !important;
+    border-left: 4px solid #fbbf24;
+  }
+
+  .commits-table .stash-row.selected-stash:hover {
+    background-color: #92400e !important;
+  }
+
+  .commits-table .stash-id {
+    color: #fbbf24;
+  }
+
+  .commits-table .stash-tag {
+    background-color: #92400e;
+    color: #fde68a;
+  }
+
+  .commits-table .stash-message {
+    color: #fde68a;
+  }
+
+  .hash-length-control input,
+  .refresh-btn {
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .refresh-btn:hover {
+    background-color: #333;
+  }
+
+  .graph-lines .node {
+    background-color: #4a9eff;
+    border-color: #4a9eff;
+  }
+
+  .graph-lines .node.branch-node {
+    background-color: #51cf66;
+    border-color: #51cf66;
+  }
+
+  .graph-lines .node.merge-node {
+    background-color: #ff922b;
+    border-color: #ff922b;
+  }
+
+  .graph-lines .line-up,
+  .graph-lines .line-down {
+    background-color: #4a9eff;
+  }
+
+  .graph-lines .merge-line {
+    background-color: #ff922b;
+  }
+
+  .graph-lines .branch-line {
+    background-color: #51cf66;
+  }
+
+  .branch-indicator {
+    color: #51cf66;
+  }
+
+  .changes-btn {
+    background-color: #4a9eff;
+    border-color: #4a9eff;
+  }
+
+  .changes-btn:hover {
+    background-color: #3a8eef;
+    border-color: #3a8eef;
+  }
+
+  .commit-btn {
+    background-color: #4a9eff;
+    border-color: #4a9eff;
+  }
+
+  .commit-btn:hover:not(:disabled) {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+  }
+
+  .create-branch-btn {
+    background-color: #51cf66;
+    border-color: #51cf66;
+  }
+
+  .create-branch-btn:hover {
+    background-color: #40b84d;
+    border-color: #40b84d;
+  }
+
+  .stash-btn {
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+    color: #fef3c7;
+  }
+
+  .stash-btn:hover:not(:disabled) {
+    background-color: #d97706;
+    border-color: #d97706;
+  }
+
+  .view-stashes-btn {
+    background-color: #d97706;
+    border-color: #d97706;
+  }
+
+  .view-stashes-btn:hover {
+    background-color: #b45309;
+    border-color: #b45309;
+  }
+
+  .push-btn {
+    background-color: #4fc3f7;
+    border-color: #4fc3f7;
+  }
+
+  .push-btn:hover {
+    background-color: #29b6f6;
+    border-color: #29b6f6;
+  }
+
+  .fetch-btn {
+    background-color: #66bb6a;
+    border-color: #66bb6a;
+  }
+
+  .fetch-btn:hover {
+    background-color: #4caf50;
+    border-color: #4caf50;
+  }
+
+  .fetch-all-btn {
+    background-color: #66bb6a;
+    border-color: #66bb6a;
+  }
+
+  .fetch-all-btn:hover {
+    background-color: #4caf50;
+    border-color: #4caf50;
+  }
+
+  .pull-btn {
+    background-color: #ab47bc;
+    border-color: #ab47bc;
+  }
+
+  .pull-btn:hover {
+    background-color: #9c27b0;
+    border-color: #9c27b0;
+  }
+
+  .folder-btn {
+    background-color: #2f2f2f;
+    border-color: #666;
+  }
+
+  .folder-btn:hover {
+    background-color: #3a3a3a;
+    border-color: #888;
+  }
+}
+
+/* Commit Detail Panel */
+.commit-detail-panel {
+  border-top: 2px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  position: relative;
+  min-height: 200px;
+  max-height: 90vh;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* When inside bottom-panel, fill available space */
+.bottom-panel .commit-detail-panel {
+  border-top: none;
+  max-height: none;
+  height: 100%;
+}
+
+.resize-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: ns-resize;
+  background-color: transparent;
+  z-index: 100;
+  transition: background-color 0.2s;
+}
+
+.resize-handle:hover {
+  background-color: #396cd8;
+}
+
+.detail-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+}
+
+.detail-panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.header-title-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-toggle-btn {
+  background: none;
+  border: 1px solid #ccc;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.info-toggle-btn:hover {
+  background-color: #e8e8e8;
+  border-color: #999;
+  color: #333;
+}
+
+.header-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.commit-info-section {
+  padding: 12px 16px;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.commit-info-row {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.commit-info-row:last-child {
+  margin-bottom: 0;
+}
+
+.commit-info-row strong {
+  display: inline-block;
+  min-width: 80px;
+  color: #666;
+  font-weight: 600;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  color: #666;
+  border-radius: 4px;
+}
+
+.close-btn:hover {
+  background-color: #e0e0e0;
+  color: #000;
+}
+
+.detail-loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.detail-panel-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.file-list {
+  width: 300px;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  background-color: #fafafa;
+}
+
+.file-list-header {
+  padding: 12px 16px;
+  font-weight: 600;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.file-list-items {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.file-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.15s;
+}
+
+.file-item:hover {
+  background-color: #e8f4f8;
+}
+
+.file-item.selected {
+  background-color: #d0e8f2;
+  border-left: 3px solid #396cd8;
+}
+
+.file-item-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-badge {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-name {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-path {
+  font-size: 12px;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-viewer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: white;
+}
+
+.diff-file-header {
+  padding: 12px 16px;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.diff-file-name {
+  font-family: 'Courier New', monospace;
+  color: #333;
+}
+
+.diff-rename-info {
+  color: #666;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.diff-content {
+  flex: 1;
+  overflow: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.diff-lines-wrapper {
+  display: inline-block;
+  min-width: 100%;
+}
+
+.diff-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-size: 14px;
+}
+
+.diff-line {
+  display: flex;
+  white-space: pre;
+  padding: 0;
+}
+
+.diff-line-addition {
+  background-color: #e6ffec;
+}
+
+.diff-line-deletion {
+  background-color: #ffebe9;
+}
+
+.diff-line-context {
+  background-color: white;
+}
+
+.diff-line-header {
+  background-color: #f0f0f0;
+  color: #666;
+  font-weight: 600;
+}
+
+.line-numbers {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px 8px;
+  background-color: #f8f8f8;
+  border-right: 1px solid #ddd;
+  user-select: none;
+  min-width: 80px;
+}
+
+.old-line-num,
+.new-line-num {
+  display: inline-block;
+  width: 40px;
+  text-align: right;
+  color: #999;
+  font-size: 12px;
+}
+
+.line-prefix {
+  display: inline-block;
+  width: 20px;
+  text-align: center;
+  font-weight: bold;
+  user-select: none;
+}
+
+.diff-line-addition .line-prefix {
+  color: #22c55e;
+}
+
+.diff-line-deletion .line-prefix {
+  color: #ef4444;
+}
+
+.line-content {
+  padding: 2px 8px;
+  flex: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .commit-detail-panel {
+    background-color: #2f2f2f;
+    border-top: 2px solid #444;
+  }
+
+  .bottom-panel .commit-detail-panel {
+    border-top: none;
+  }
+
+  .resize-handle:hover {
+    background-color: #4a9eff;
+  }
+
+  .bottom-panel .resize-handle:hover {
+    background-color: #007acc;
+  }
+
+  .detail-panel-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+  }
+
+  .detail-panel-header h3 {
+    color: #f6f6f6;
+  }
+
+  .info-toggle-btn {
+    background-color: #2f2f2f;
+    border-color: #444;
+    color: #aaa;
+  }
+
+  .info-toggle-btn:hover {
+    background-color: #3a3a3a;
+    border-color: #666;
+    color: #f6f6f6;
+  }
+
+  .commit-info-section {
+    background-color: #2a2a2a;
+    border-bottom: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .commit-info-row strong {
+    color: #aaa;
+  }
+
+  .close-btn {
+    color: #aaa;
+  }
+
+  .close-btn:hover {
+    background-color: #3a3a3a;
+    color: #f6f6f6;
+  }
+
+  .file-list {
+    background-color: #2a2a2a;
+    border-right: 1px solid #444;
+  }
+
+  .file-list-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .file-item {
+    border-bottom: 1px solid #3a3a3a;
+  }
+
+  .file-item:hover {
+    background-color: #1a3a4a;
+  }
+
+  .file-item.selected {
+    background-color: #0d2e3e;
+    border-left: 3px solid #4a9eff;
+  }
+
+  .file-name {
+    color: #f6f6f6;
+  }
+
+  .file-path {
+    color: #aaa;
+  }
+
+  .diff-viewer {
+    background-color: #2f2f2f;
+  }
+
+  .diff-file-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .diff-file-name {
+    color: #f6f6f6;
+  }
+
+  .diff-rename-info {
+    color: #aaa;
+  }
+
+  .diff-line-addition {
+    background-color: #1a3a1a;
+  }
+
+  .diff-line-deletion {
+    background-color: #4a1a1a;
+  }
+
+  .diff-line-context {
+    background-color: #2f2f2f;
+    color: #f6f6f6;
+  }
+
+  .diff-line-header {
+    background-color: #1e1e1e;
+    color: #aaa;
+  }
+
+  .line-numbers {
+    background-color: #1e1e1e;
+    border-right: 1px solid #444;
+  }
+
+  .old-line-num,
+  .new-line-num {
+    color: #666;
+  }
+
+  .line-content {
+    color: #f6f6f6;
+  }
+}
+
+/* Commit Dialog */
+.commit-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.commit-dialog {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  width: 85%;
+  max-width: 1600px;
+  height: 90vh;
+  max-height: 1080px;
+  display: flex;
+  flex-direction: column;
+}
+
+.commit-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 8px 8px 0 0;
+}
+
+.commit-dialog-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.commit-error {
+  padding: 12px 20px;
+  background-color: #fee;
+  border-left: 4px solid #c00;
+  color: #c00;
+  margin: 0;
+}
+
+.commit-dialog-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.commit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+
+.commit-input,
+.commit-textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.commit-input:focus,
+.commit-textarea:focus {
+  outline: none;
+  border-color: #396cd8;
+}
+
+.commit-input:disabled,
+.commit-textarea:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.commit-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.commit-files-section {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.commit-files-header {
+  padding: 12px 16px;
+  background-color: #f8f8f8;
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+.commit-loading,
+.commit-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #666;
+}
+
+.commit-files-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.commit-file-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.commit-file-item:hover {
+  background-color: #f5f5f5;
+}
+
+.commit-file-item.selected {
+  background-color: #e8f4f8;
+  border-left: 3px solid #396cd8;
+}
+
+.commit-file-item:last-child {
+  border-bottom: none;
+}
+
+.commit-file-status {
+  display: flex;
+  align-items: center;
+}
+
+.commit-file-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.commit-file-name {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commit-file-path {
+  font-size: 12px;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commit-diff-section {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 400px;
+}
+
+.commit-diff-header {
+  padding: 12px 16px;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.commit-diff-content {
+  flex: 1;
+  overflow: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.commit-dialog-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 16px 20px;
+  border-top: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 0 0 8px 8px;
+}
+
+.cancel-btn,
+.commit-submit-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cancel-btn {
+  background-color: white;
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background-color: #f5f5f5;
+  border-color: #999;
+}
+
+.commit-submit-btn {
+  background-color: #396cd8;
+  border: 1px solid #396cd8;
+  color: white;
+}
+
+.commit-submit-btn:hover:not(:disabled) {
+  background-color: #2e5abf;
+  border-color: #2e5abf;
+}
+
+.cancel-btn:disabled,
+.commit-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .commit-dialog {
+    background-color: #2f2f2f;
+  }
+
+  .commit-dialog-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+  }
+
+  .commit-dialog-header h3 {
+    color: #f6f6f6;
+  }
+
+  .commit-error {
+    background-color: #4a1a1a;
+    border-left: 4px solid #ff4444;
+    color: #ff6666;
+  }
+
+  .form-group label {
+    color: #f6f6f6;
+  }
+
+  .commit-input,
+  .commit-textarea {
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .commit-input:focus,
+  .commit-textarea:focus {
+    border-color: #4a9eff;
+  }
+
+  .commit-input:disabled,
+  .commit-textarea:disabled {
+    background-color: #2a2a2a;
+  }
+
+  .commit-files-section {
+    border: 1px solid #444;
+  }
+
+  .commit-files-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .commit-loading,
+  .commit-empty {
+    color: #aaa;
+  }
+
+  .commit-file-item {
+    border-bottom: 1px solid #3a3a3a;
+  }
+
+  .commit-file-item:hover {
+    background-color: #3a3a3a;
+  }
+
+  .commit-file-item.selected {
+    background-color: #1a3a4a;
+    border-left: 3px solid #4a9eff;
+  }
+
+  .commit-file-name {
+    color: #f6f6f6;
+  }
+
+  .commit-file-path {
+    color: #aaa;
+  }
+
+  .commit-diff-section {
+    border: 1px solid #444;
+  }
+
+  .commit-diff-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .commit-dialog-footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #444;
+  }
+
+  .cancel-btn {
+    background-color: #2f2f2f;
+    border: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .cancel-btn:hover:not(:disabled) {
+    background-color: #3a3a3a;
+    border-color: #666;
+  }
+
+  .commit-submit-btn {
+    background-color: #4a9eff;
+    border-color: #4a9eff;
+  }
+
+  .commit-submit-btn:hover:not(:disabled) {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+  }
+}
+
+/* Context Menu */
+.context-menu {
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 10000;
+  padding: 4px 0;
+}
+
+.context-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #0f0f0f;
+}
+
+.context-menu-item:hover {
+  background-color: #e8e8e8;
+}
+
+.context-menu-divider {
+  height: 1px;
+  background-color: #ccc;
+  margin: 4px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .context-menu {
+    background-color: #2f2f2f;
+    border-color: #444;
+  }
+
+  .context-menu-item {
+    color: #f6f6f6;
+  }
+
+  .context-menu-item:hover {
+    background-color: #3a3a3a;
+  }
+
+  .context-menu-divider {
+    background-color: #444;
+  }
+}
+
+
+/* Bottom Panel with Tabs */
+.bottom-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #1e1e1e;
+  border-top: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.bottom-panel .resize-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: ns-resize;
+  background-color: transparent;
+  z-index: 100;
+  transition: background-color 0.2s;
+}
+
+.bottom-panel .resize-handle:hover {
+  background-color: #007acc;
+}
+
+.bottom-panel-tabs {
+  display: flex;
+  align-items: center;
+  background: #2d2d2d;
+  border-bottom: 1px solid #3c3c3c;
+  min-height: 40px;
+  gap: 0;
+}
+
+.tab-button {
+  background: transparent;
+  border: none;
+  color: #cccccc;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+  position: relative;
+}
+
+.tab-button:hover {
+  background: #3c3c3c;
+  color: #ffffff;
+}
+
+.tab-button.active {
+  color: #ffffff;
+  border-bottom-color: #007acc;
+  background: #1e1e1e;
+}
+
+.close-panel-button {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #cccccc;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.close-panel-button:hover {
+  background: #3c3c3c;
+  color: #ffffff;
+}
+
+.close-panel-button:active {
+  background: #454545;
+}

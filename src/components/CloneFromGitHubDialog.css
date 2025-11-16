@@ -1,0 +1,481 @@
+.clone-dialog {
+  max-width: 600px;
+  max-height: 90vh;
+}
+
+.clone-dialog .dialog-content {
+  max-height: calc(90vh - 140px);
+  overflow-y: auto;
+}
+
+/* Dialog initializing state */
+.dialog-initializing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 20px;
+}
+
+.clone-dialog .form-group {
+  margin-bottom: 16px;
+}
+
+.clone-dialog .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+
+.clone-dialog .form-group input,
+.clone-dialog .form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: white;
+  color: #333;
+}
+
+.clone-dialog .form-group select {
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.clone-dialog .form-group input:focus,
+.clone-dialog .form-group select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+}
+
+.clone-dialog .form-group input:disabled,
+.clone-dialog .form-group select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+/* Loading accounts */
+.loading-accounts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.small-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #4a90e2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-accounts span {
+  font-size: 14px;
+  color: #666;
+}
+
+/* No accounts message */
+.no-accounts {
+  padding: 16px;
+  background-color: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.no-accounts p {
+  margin: 4px 0;
+}
+
+.no-accounts .hint {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Filter Input Group */
+.filter-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-input-group input {
+  flex: 1;
+}
+
+.refresh-btn {
+  padding: 8px 12px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  transition: background-color 0.2s;
+  min-width: 40px;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+.refresh-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Repository List Container */
+.repo-list-container {
+  position: relative;
+  min-height: 300px;
+}
+
+.repo-list {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+/* Spinner Animation */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #4a90e2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #666;
+}
+
+.repo-item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.repo-item:last-child {
+  border-bottom: none;
+}
+
+.repo-item:hover {
+  background-color: #f5f5f5;
+}
+
+.repo-item.selected {
+  background-color: #e3f2fd;
+  border-left: 3px solid #4a90e2;
+  padding-left: 9px;
+}
+
+.repo-name {
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.private-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background-color: #ffc107;
+  color: #333;
+  border-radius: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.repo-description {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.no-repos {
+  padding: 32px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+}
+
+/* Path Input Group */
+.path-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.path-input-group input {
+  flex: 1;
+}
+
+.select-folder-btn {
+  padding: 8px 16px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.select-folder-btn:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+.select-folder-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Recent Folders */
+.recent-folders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recent-folder-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.folder-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.folder-btn:hover:not(:disabled) {
+  background-color: #e8e8e8;
+  border-color: #4a90e2;
+}
+
+.folder-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.remove-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+.remove-btn:hover:not(:disabled) {
+  background-color: #c82333;
+}
+
+.remove-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .clone-dialog .form-group label {
+    color: #e0e0e0;
+  }
+
+  .refresh-btn {
+    background-color: #6ba3d8;
+  }
+
+  .refresh-btn:hover:not(:disabled) {
+    background-color: #4a90e2;
+  }
+
+  .loading-overlay {
+    background-color: rgba(43, 43, 43, 0.95);
+  }
+
+  .spinner {
+    border-color: #444;
+    border-top-color: #6ba3d8;
+  }
+
+  .loading-text {
+    color: #aaa;
+  }
+
+  .loading-accounts {
+    background-color: #2b2b2b;
+    border-color: #444;
+  }
+
+  .loading-accounts .small-spinner {
+    border-color: #444;
+    border-top-color: #6ba3d8;
+  }
+
+  .loading-accounts span {
+    color: #aaa;
+  }
+
+  .clone-dialog .form-group input,
+  .clone-dialog .form-group select {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+    border-color: #444;
+  }
+
+  .clone-dialog .form-group select {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+    border-color: #444;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  .clone-dialog .form-group select option {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+    padding: 6px 10px;
+  }
+
+  .clone-dialog .form-group input:focus,
+  .clone-dialog .form-group select:focus {
+    border-color: #6ba3d8;
+    box-shadow: 0 0 0 2px rgba(107, 163, 216, 0.2);
+  }
+
+  .clone-dialog .form-group input:disabled,
+  .clone-dialog .form-group select:disabled {
+    background-color: #1a1a1a;
+  }
+
+  .no-accounts {
+    background-color: #3d3416;
+    border-color: #b8860b;
+  }
+
+  .no-accounts .hint {
+    color: #aaa;
+  }
+
+  .repo-list {
+    background-color: #2b2b2b;
+    border-color: #444;
+  }
+
+  .repo-item {
+    border-bottom-color: #444;
+  }
+
+  .repo-item:hover {
+    background-color: #333;
+  }
+
+  .repo-item.selected {
+    background-color: #1e3a5f;
+    border-left-color: #6ba3d8;
+  }
+
+  .repo-description {
+    color: #aaa;
+  }
+
+  .no-repos {
+    color: #aaa;
+    background-color: #2b2b2b;
+    border-color: #444;
+  }
+
+  .select-folder-btn {
+    background-color: #6ba3d8;
+  }
+
+  .select-folder-btn:hover:not(:disabled) {
+    background-color: #4a90e2;
+  }
+
+  .folder-btn {
+    background-color: #2b2b2b;
+    border-color: #444;
+    color: #e0e0e0;
+  }
+
+  .folder-btn:hover:not(:disabled) {
+    background-color: #333;
+    border-color: #6ba3d8;
+  }
+
+  .remove-btn {
+    background-color: #c82333;
+  }
+
+  .remove-btn:hover:not(:disabled) {
+    background-color: #bd2130;
+  }
+}

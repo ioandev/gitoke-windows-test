@@ -1,0 +1,247 @@
+.create-branch-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.create-branch-dialog {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.create-branch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 8px 8px 0 0;
+}
+
+.create-branch-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.create-branch-error {
+  padding: 12px 20px;
+  background-color: #fee;
+  border-left: 4px solid #c00;
+  color: #c00;
+  margin: 0;
+}
+
+.create-branch-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.commit-info {
+  padding: 10px 12px;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+
+.branch-input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  transition: border-color 0.2s;
+}
+
+.branch-input:focus {
+  outline: none;
+  border-color: #396cd8;
+}
+
+.branch-input.invalid {
+  border-color: #c00;
+}
+
+.branch-input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.validation-error {
+  color: #c00;
+  font-size: 13px;
+  margin-top: -4px;
+}
+
+.branch-naming-tips {
+  background-color: #e8f4f8;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.branch-naming-tips strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.branch-naming-tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.branch-naming-tips li {
+  margin: 4px 0;
+  color: #666;
+}
+
+.create-branch-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 16px 20px;
+  border-top: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 0 0 8px 8px;
+}
+
+.create-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: #396cd8;
+  border: 1px solid #396cd8;
+  color: white;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.create-btn:hover:not(:disabled) {
+  background-color: #2e5abf;
+  border-color: #2e5abf;
+}
+
+.create-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .create-branch-dialog {
+    background-color: #2f2f2f;
+  }
+
+  .create-branch-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+  }
+
+  .create-branch-header h3 {
+    color: #f6f6f6;
+  }
+
+  .create-branch-error {
+    background-color: #4a1a1a;
+    border-left: 4px solid #ff4444;
+    color: #ff6666;
+  }
+
+  .commit-info {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+  }
+
+  .form-group label {
+    color: #f6f6f6;
+  }
+
+  .branch-input {
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .branch-input:focus {
+    border-color: #4a9eff;
+  }
+
+  .branch-input.invalid {
+    border-color: #ff4444;
+  }
+
+  .branch-input:disabled {
+    background-color: #2a2a2a;
+  }
+
+  .validation-error {
+    color: #ff6666;
+  }
+
+  .branch-naming-tips {
+    background-color: #1a3a4a;
+  }
+
+  .branch-naming-tips strong {
+    color: #f6f6f6;
+  }
+
+  .branch-naming-tips li {
+    color: #aaa;
+  }
+
+  .create-branch-footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #444;
+  }
+
+  .create-btn {
+    background-color: #4a9eff;
+    border-color: #4a9eff;
+  }
+
+  .create-btn:hover:not(:disabled) {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+  }
+
+  .cancel-btn {
+    background-color: #2f2f2f;
+    border: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .cancel-btn:hover:not(:disabled) {
+    background-color: #3a3a3a;
+    border-color: #666;
+  }
+}

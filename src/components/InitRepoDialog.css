@@ -1,0 +1,305 @@
+.init-repo-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.init-repo-dialog {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 550px;
+  display: flex;
+  flex-direction: column;
+}
+
+.init-repo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 8px 8px 0 0;
+}
+
+.init-repo-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #666;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.close-btn:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.close-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.init-repo-error {
+  padding: 12px 20px;
+  background-color: #fee;
+  border-left: 4px solid #c00;
+  color: #c00;
+  margin: 0;
+}
+
+.init-repo-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-message {
+  background-color: #f0f7ff;
+  padding: 16px;
+  border-radius: 6px;
+  border-left: 4px solid #396cd8;
+}
+
+.info-message p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.info-message p:first-child {
+  margin-top: 0;
+}
+
+.info-message p:last-child {
+  margin-bottom: 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+
+.branch-select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  background-color: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  /* Fix for dropdown appearance in dark theme */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 20px;
+  padding-right: 36px;
+}
+
+.branch-select:focus {
+  outline: none;
+  border-color: #396cd8;
+}
+
+.branch-select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.info-note {
+  background-color: #fff8e1;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 4px solid #ffa726;
+}
+
+.info-note p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.init-repo-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 16px 20px;
+  border-top: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 0 0 8px 8px;
+}
+
+.cancel-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: white;
+  border: 1px solid #ccc;
+  color: #333;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background-color: #f0f0f0;
+  border-color: #999;
+}
+
+.cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.init-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: #396cd8;
+  border: 1px solid #396cd8;
+  color: white;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.init-btn:hover:not(:disabled) {
+  background-color: #2e5abf;
+  border-color: #2e5abf;
+}
+
+.init-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  .init-repo-dialog {
+    background-color: #2f2f2f;
+  }
+
+  .init-repo-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+  }
+
+  .init-repo-header h3 {
+    color: #f6f6f6;
+  }
+
+  .close-btn {
+    color: #aaa;
+  }
+
+  .close-btn:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f6f6f6;
+  }
+
+  .init-repo-error {
+    background-color: #4a1a1a;
+    border-left: 4px solid #ff4444;
+    color: #ff6666;
+  }
+
+  .info-message {
+    background-color: #1a2f3f;
+    border-left: 4px solid #4a9eff;
+  }
+
+  .info-message p {
+    color: #f6f6f6;
+  }
+
+  .form-group label {
+    color: #f6f6f6;
+  }
+
+  .branch-select {
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    color: #f6f6f6;
+    /* Update the arrow color for dark theme */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6f6f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+
+  .branch-select:focus {
+    border-color: #4a9eff;
+  }
+
+  .branch-select:disabled {
+    background-color: #2a2a2a;
+  }
+
+  /* Ensure option elements are also styled for dark mode */
+  .branch-select option {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+  }
+
+  .info-note {
+    background-color: #3a2f1a;
+    border-left: 4px solid #ffa726;
+  }
+
+  .info-note p {
+    color: #ddd;
+  }
+
+  .init-repo-footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #444;
+  }
+
+  .cancel-btn {
+    background-color: #2f2f2f;
+    border: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .cancel-btn:hover:not(:disabled) {
+    background-color: #3a3a3a;
+    border-color: #666;
+  }
+
+  .init-btn {
+    background-color: #4a9eff;
+    border-color: #4a9eff;
+  }
+
+  .init-btn:hover:not(:disabled) {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+  }
+}

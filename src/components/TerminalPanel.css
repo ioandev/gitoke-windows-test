@@ -1,0 +1,170 @@
+.terminal-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #1e1e1e;
+  border-top: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.terminal-panel .resize-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: ns-resize;
+  z-index: 10;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.terminal-panel .resize-handle:hover {
+  background: #007acc;
+}
+
+.terminal-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #3c3c3c;
+  min-height: 40px;
+}
+
+.terminal-panel-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.terminal-panel-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #cccccc;
+  user-select: none;
+}
+
+.terminal-shell-select {
+  background: #3c3c3c;
+  color: #cccccc;
+  border: 1px solid #555555;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.terminal-shell-select:hover {
+  background: #454545;
+  border-color: #666666;
+}
+
+.terminal-shell-select:focus {
+  border-color: #007acc;
+  box-shadow: 0 0 0 1px #007acc;
+}
+
+.terminal-shell-select option {
+  background: #2d2d2d;
+  color: #cccccc;
+}
+
+.terminal-panel-close {
+  background: none;
+  border: none;
+  color: #cccccc;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.terminal-panel-close:hover {
+  background: #3c3c3c;
+  color: #ffffff;
+}
+
+.terminal-panel-close:active {
+  background: #454545;
+}
+
+.terminal-panel-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Embedded terminal styles */
+.terminal-embedded-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #3c3c3c;
+}
+
+.terminal-shell-label {
+  font-size: 12px;
+  color: #cccccc;
+  user-select: none;
+}
+
+.terminal-embedded-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+}
+
+
+/* Animation for opening/closing */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.terminal-panel {
+  animation: slideUp 0.2s ease-out;
+}
+
+/* Scrollbar styling for consistency */
+.terminal-panel ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.terminal-panel ::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.terminal-panel ::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 5px;
+}
+
+.terminal-panel ::-webkit-scrollbar-thumb:hover {
+  background: #4e4e4e;
+}

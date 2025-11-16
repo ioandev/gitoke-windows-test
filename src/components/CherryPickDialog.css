@@ -1,0 +1,203 @@
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 8px 8px 0 0;
+}
+
+.dialog-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dialog-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dialog-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 16px 20px;
+  border-top: 1px solid #ddd;
+  background-color: #f8f8f8;
+  border-radius: 0 0 8px 8px;
+}
+
+.cancel-btn,
+.confirm-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cancel-btn {
+  background-color: white;
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background-color: #f5f5f5;
+  border-color: #999;
+}
+
+.confirm-btn {
+  background-color: #396cd8;
+  border: 1px solid #396cd8;
+  color: white;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background-color: #2e5abf;
+  border-color: #2e5abf;
+}
+
+.cancel-btn:disabled,
+.confirm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cherry-pick-dialog {
+  width: 90%;
+  max-width: 600px;
+}
+
+.cherry-pick-dialog .commit-info {
+  background-color: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 16px 0;
+}
+
+.cherry-pick-dialog .info-row {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.cherry-pick-dialog .info-row:last-child {
+  margin-bottom: 0;
+}
+
+.cherry-pick-dialog .info-row strong {
+  display: inline-block;
+  min-width: 80px;
+  color: #666;
+}
+
+.cherry-pick-dialog .warning-text {
+  color: #856404;
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  padding: 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.cherry-pick-dialog .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+.cherry-pick-dialog .checkbox-label input[type="checkbox"] {
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dialog {
+    background-color: #2f2f2f;
+  }
+
+  .dialog-header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #444;
+  }
+
+  .dialog-header h3 {
+    color: #f6f6f6;
+  }
+
+  .dialog-content {
+    color: #f6f6f6;
+  }
+
+  .dialog-footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #444;
+  }
+
+  .cancel-btn {
+    background-color: #2f2f2f;
+    border: 1px solid #444;
+    color: #f6f6f6;
+  }
+
+  .cancel-btn:hover:not(:disabled) {
+    background-color: #3a3a3a;
+    border-color: #666;
+  }
+
+  .confirm-btn {
+    background-color: #4a9eff;
+    border-color: #4a9eff;
+  }
+
+  .confirm-btn:hover:not(:disabled) {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+  }
+
+  .cherry-pick-dialog .commit-info {
+    background-color: #1e1e1e;
+    border-color: #444;
+  }
+
+  .cherry-pick-dialog .info-row strong {
+    color: #aaa;
+  }
+
+  .cherry-pick-dialog .warning-text {
+    color: #ffd97d;
+    background-color: #3a3420;
+    border-color: #4a4430;
+  }
+}
